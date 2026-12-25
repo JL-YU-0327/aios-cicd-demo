@@ -1,0 +1,4 @@
+name: aios-cicd-demo
+runtime: oci
+port: 8080
+health: /health

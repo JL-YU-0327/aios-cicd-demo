@@ -1,0 +1,6 @@
+target
+node_modules
+.git
+.env*
+*.log
+src/main/resources/static/app.js

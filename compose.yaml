@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: tickets
+      POSTGRES_USER: tickets
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set a local DB_PASSWORD}
+    volumes:
+      - tickets_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tickets", "-d", "tickets"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/tickets
+      DB_USER: tickets
+      DB_PASSWORD: ${DB_PASSWORD:?set a local DB_PASSWORD}
+      AIOS_ENV: local
+volumes:
+  tickets_data: {}

@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"target":"ES2020","outDir":"src/main/resources/static","noEmitOnError":true},"include":["frontend/*.ts"]}
